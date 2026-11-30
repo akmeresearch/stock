@@ -99,6 +99,19 @@ def main() -> int:
         item = keep_previous(item, prev)
         save_json(path, item)
         print(f"{code} {s['name']}: {item['status']} price={item.get('price')} pts={len(item.get('points') or [])}")
+    # 수주잔고 페이지용 시총 (관심종목이 아닌 수주잔고 기업 포함)
+    bw = load_json(DATA / "backlog_watch.json", {}).get("companies", [])
+    caps = load_json(DATA / "backlog_caps.json", {"items": {}}).get("items", {})
+    for c in bw:
+        code = c["ticker"]
+        wp = load_json(OUT / f"{code}.json", {})
+        try:
+            q = wp if wp.get("marketCap") and wp.get("collectedAt", "") >= now_iso()[:10] else live(code)
+            caps[code] = {"name": c["name"], "price": q.get("price"), "changePercent": q.get("changePercent"), "marketCap": q.get("marketCap"), "per": q.get("per"), "quoteAt": q.get("quoteAt")}
+        except Exception as e:
+            print(f"{code} cap FAIL {type(e).__name__}: {e}", file=sys.stderr)
+    save_json(DATA / "backlog_caps.json", {"collectedAt": now_iso(), "items": caps})
+    print(f"backlog caps: {len(caps)}")
     return 0
 
 

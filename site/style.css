@@ -227,3 +227,6 @@ a.ai-rel:hover { border-color: var(--accent); text-decoration: none; }
 .badge.dir-up { background: #fee2e2; color: #991b1b; } .badge.dir-down { background: #dbeafe; color: #1e40af; } .badge.dir-mixed { background: #f3f4f6; color: #374151; }
 .ai-sources { margin-top: 14px; font-size: 13px; } .ai-sources summary { cursor: pointer; color: var(--muted); }
 .ai-sources ul { padding-left: 18px; } .ai-sources li { margin: 4px 0; }
+
+.sub-cell { font-size: 11.5px; color: var(--muted); }
+.sub-cell.up { color: var(--up); } .sub-cell.down { color: var(--down); }

@@ -23,13 +23,18 @@ function overview() {
     const L = s.at(-1), P = s.at(-2), Y = s.find(x => x.q === `${+L.q.slice(0, 4) - 1}${L.q.slice(4)}`);
     return { c, L, qoq: P ? pctChange(L.backlog_eok, P.backlog_eok) : null, yoy: Y ? pctChange(L.backlog_eok, Y.backlog_eok) : null, n: s.length };
   }).sort((a, b) => (b.L?.backlog_eok ?? -1) - (a.L?.backlog_eok ?? -1));
-  $('#bl-table').innerHTML = `<table><thead><tr><th>기업</th><th>세그먼트</th><th>기준 분기</th><th>수주잔고</th><th>QoQ</th><th>YoY</th><th>공시 분기 수</th></tr></thead><tbody>${rows.map(r => r.none
-    ? `<tr><td><span class="lnk" data-t="${r.c.ticker}">${r.c.name}</span></td><td>${r.c.segment}</td><td>${r.latestQ ? qLabel(r.latestQ) : '—'}</td><td colspan="4" style="color:var(--muted)">${r.pending ? '추출 대기 중' : '수주잔고 미공시'}</td></tr>`
-    : `<tr><td><span class="lnk" data-t="${r.c.ticker}">${r.c.name}</span></td><td>${r.c.segment}</td><td>${qLabel(r.L.q)}</td><td><b>${jo(r.L.backlog_eok)}</b></td><td class="${cls(r.qoq)}">${r.qoq == null ? '—' : sign(r.qoq) + fmt(r.qoq, 1) + '%'}</td><td class="${cls(r.yoy)}">${r.yoy == null ? '—' : sign(r.yoy) + fmt(r.yoy, 1) + '%'}</td><td>${r.n}</td></tr>`).join('')}</tbody></table>
-    <div class="note">갱신 ${kst(data.collectedAt)} · 기업명을 누르면 아래 차트가 바뀝니다.</div>`;
+  $('#bl-table').innerHTML = `<table><thead><tr><th>기업</th><th>세그먼트</th><th>기준 분기</th><th>수주잔고</th><th>QoQ</th><th>YoY</th><th>시가총액</th><th>잔고/시총</th><th>공시 분기 수</th></tr></thead><tbody>${rows.map(r => r.none
+    ? `<tr><td><span class="lnk" data-t="${r.c.ticker}">${r.c.name}</span></td><td>${r.c.segment}</td><td>${r.latestQ ? qLabel(r.latestQ) : '—'}</td><td colspan="3" style="color:var(--muted)">${r.pending ? '추출 대기 중' : '수주잔고 미공시'}</td><td>${capCell(r.c.ticker)}</td><td>—</td><td>—</td></tr>`
+    : `<tr><td><span class="lnk" data-t="${r.c.ticker}">${r.c.name}</span></td><td>${r.c.segment}</td><td>${qLabel(r.L.q)}</td><td><b>${jo(r.L.backlog_eok)}</b></td><td class="${cls(r.qoq)}">${r.qoq == null ? '—' : sign(r.qoq) + fmt(r.qoq, 1) + '%'}</td><td class="${cls(r.yoy)}">${r.yoy == null ? '—' : sign(r.yoy) + fmt(r.yoy, 1) + '%'}</td><td>${capCell(r.c.ticker)}</td><td>${ratioCell(r.c.ticker, r.L.backlog_eok)}</td><td>${r.n}</td></tr>`).join('')}</tbody></table>
+    <div class="note">갱신 ${kst(data.collectedAt)} · 시가총액은 네이버페이 증권(${CAPS.collectedAt ? kst(CAPS.collectedAt) : '미수집'}) · 잔고/시총 = 최신 수주잔고 ÷ 시가총액 · 기업명을 누르면 아래 차트가 바뀝니다.</div>`;
   $('#bl-table').querySelectorAll('.lnk').forEach(el => el.onclick = () => select(el.dataset.t));
   return rows.map(r => r.c);
 }
+
+let CAPS = { items: {} };
+const capEok = t => { const m = CAPS.items[t]?.marketCap; if (!m) return null; const jo = /([\d,]+)조/.exec(m), eok = /([\d,]+)억/.exec(m); return (jo ? +jo[1].replace(/,/g, '') * 1e4 : 0) + (eok ? +eok[1].replace(/,/g, '') : 0) || null; };
+const capCell = t => { const c = CAPS.items[t]; return c?.marketCap ? `${c.marketCap.replace(/\s*억$/, '억')}<div class="sub-cell ${cls(c.changePercent)}">${fmt(c.price, 0)}원 ${sign(c.changePercent)}${fmt(c.changePercent, 2)}%</div>` : '—'; };
+const ratioCell = (t, backlog) => { const cap = capEok(t); return cap && backlog ? `${fmt(backlog / cap * 100, 0)}%` : '—'; };
 
 function chips(order) {
   const el = $('#bl-companies');
@@ -80,8 +85,11 @@ function compare() {
   if (cmpChart) { cmpChart.data = cfg.data; cmpChart.update('none'); } else cmpChart = new Chart($('#bl-compare'), cfg);
 }
 
-fetch(`data/backlog.json?v=${Math.floor(Date.now() / 60000)}`).then(r => r.json()).then(d => {
-  data = d;
+Promise.all([
+  fetch(`data/backlog.json?v=${Math.floor(Date.now() / 60000)}`).then(r => r.json()),
+  fetch(`data/backlog_caps.json?v=${Math.floor(Date.now() / 60000)}`).then(r => r.ok ? r.json() : { items: {} }).catch(() => ({ items: {} })),
+]).then(([d, caps]) => {
+  data = d; CAPS = caps && caps.items ? caps : { items: {} };
   if (!d.companies || !Object.keys(d.companies).length) throw 0;
   const order = overview(); chips(order); compare();
   const first = Object.values(d.companies).find(c => disclosedSeries(c).length) || Object.values(d.companies)[0];
