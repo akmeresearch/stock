@@ -8,7 +8,7 @@ on:
         required: false
         default: "3"
   schedule:
-    - cron: "17 * * * *"   # 매시 17분
+    - cron: "7,37 * * * *"   # 30분 간격 (GitHub 예약 지연 보정)
 
 permissions:
   contents: write
