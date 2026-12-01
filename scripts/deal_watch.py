@@ -110,14 +110,47 @@ def sec_8k(cik: str, days: int) -> list[dict]:
     return out
 
 
-def first_report_date(company: dict, counterparty: str) -> str | None:
-    """상대방 이름으로 뉴스를 다시 검색해 가장 오래된 기사 날짜를 돌려준다 → 예전 딜의 재언급 걸러내기."""
+def counterparty_history(company: dict, counterparty: str, days: int) -> dict:
+    """상대방 이름으로 재검색: 최근 N일 기사와 그 이전 기사(과거 협력 이력)를 나눠 돌려준다."""
     if not counterparty:
-        return None
+        return {"recent": [], "older": []}
     q = f'"{company["name"].split()[-1]}" "{counterparty.split("(")[0].strip()}"'
     heads = google_news(q, "en") + google_news(q, "ko")
-    dates = sorted(h["ts"][:10] for h in heads if h.get("ts"))
-    return dates[0] if dates else None
+    cut = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    seen, uniq = set(), []
+    for h in sorted(heads, key=lambda x: x["ts"], reverse=True):
+        k = norm_key(h["title"])
+        if k in seen:
+            continue
+        seen.add(k); uniq.append(h)
+    return {"recent": [h for h in uniq if h["ts"] >= cut], "older": [h for h in uniq if h["ts"] < cut]}
+
+
+def verify_new(company: dict, d: dict, hist: dict) -> tuple[bool, str]:
+    """과거 협력 이력이 있는 상대라도 '지금 새로 발표된 계약(확대 포함)'이면 True. Claude 가 최근·과거 헤드라인을 보고 판단."""
+    recent, older = hist["recent"], hist["older"]
+    if not older:
+        return True, ""                      # 과거 언급이 전혀 없으면 신규
+    if not recent:
+        return False, "최근 기사 없음"        # 최근 보도 자체가 없으면 재언급
+    try:
+        from anthropic import Anthropic
+        client = Anthropic()
+        rec = "\n".join(f"- {h['ts'][:10]} [{h['source']}] {h['title']}" for h in recent[:12])
+        old = "\n".join(f"- {h['ts'][:10]} [{h['source']}] {h['title']}" for h in older[:12])
+        prompt = f"""{company['name']} 와 {d.get('counterparty')} 사이의 딜 기사들이다.
+[최근 기사]\n{rec}\n\n[과거 기사]\n{old}
+
+질문: 최근 기사는 **지금 새로 발표된 계약**(기존 협력의 확대·추가 계약·지분투자 포함)을 다루는가, 아니면 과거 계약을 다시 언급·분석한 기사인가?
+JSON 만: {{"new": true|false, "note": "한국어 한 줄 — 예: '2021년 협력의 확대 계약, 지분투자 추가' 또는 '2022년 계약 재언급'"}}"""
+        resp = client.messages.create(model=MODEL, max_tokens=2000, messages=[{"role": "user", "content": prompt}])
+        txt = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
+        m = re.search(r"\{.*\}", txt, re.S)
+        j = json.loads(m.group(0)) if m else {}
+        return bool(j.get("new")), j.get("note") or ""
+    except Exception as e:
+        print(f"  verify_new: {e}", file=sys.stderr)
+        return len(recent) >= 2, ""          # 판단 실패 시: 최근 보도가 2건 이상이면 신규로 본다
 
 
 def resolve(link: str) -> str:
@@ -248,12 +281,16 @@ def main() -> int:
             if (c["id"], ck) in alerted_keys or ck in state.get("known", {}):
                 print(f"  already known: {ds[0].get('counterparty')}"); continue
             d = max(ds, key=lambda x: len(x.get("summary") or ""))
-            # 신규 딜 검증: 상대방 이름으로 재검색해 첫 보도가 며칠 전이면 예전 딜의 재언급 → 알리지 않고 '아는 딜'로 등록
-            first = first_report_date(c, d.get("counterparty") or "")
-            if first and first < (datetime.now(timezone.utc) - timedelta(days=args.days)).date().isoformat():
-                print(f"  old deal (first reported {first}): {d.get('counterparty')} — skip")
+            # 신규 딜 검증: 상대방 이름으로 재검색. 과거 이력이 있어도 '지금 새 계약'이면 알린다 (기존 파트너와의 확대 계약 등)
+            hist = counterparty_history(c, d.get("counterparty") or "", args.days)
+            is_new, note = verify_new(c, d, hist)
+            if not is_new:
+                first = min((h["ts"][:10] for h in hist["older"]), default="")
+                print(f"  old deal (first reported {first}): {d.get('counterparty')} — skip ({note})")
                 state.setdefault("known", {})[ck] = {"company": c["id"], "counterparty": d.get("counterparty"), "first": first, "at": now_iso()}
                 continue
+            if note:
+                d["summary"] = f"{d.get('summary') or ''} ({note})"
             icon = TYPES.get(d.get("type"), "📌")
             links = "\n".join(f"· <a href=\"{esc(resolve(x['link']))}\">{esc(x['source'] or '기사')}</a> {esc(x['title'][:80])}" for x in ds[:4])
             text = (f"{icon} <b>{esc(c.get('ko') or c['name'])} 딜 알림 — {esc(d.get('type'))}</b>\n"
