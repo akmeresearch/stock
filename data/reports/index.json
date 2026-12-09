@@ -1,5 +1,16 @@
 [
   {
+    "file": "NVDA_2026Q4.md",
+    "ticker": "NVDA",
+    "name": "NVIDIA",
+    "period": "2026Q4",
+    "published": "2026-12-09",
+    "source_type": "auto",
+    "kind": "earnings",
+    "title": "NVIDIA 2026Q4 실적 리뷰",
+    "summary": "컨센서스가 미제공이라 서프라이즈 여부는 판정할 수 없다. 매출 115.84B(+103% YoY), 영업이익률 66.9%로 본업은 가속했다. 같은 문서에서 내부통제 중대한 취약점과 CEO 관련 이사회 조사가 공시된 것이 주가에 가장 중요하다."
+  },
+  {
     "file": "089970_analysis_202611.md",
     "ticker": "089970",
     "name": "브이엠",
