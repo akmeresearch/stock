@@ -1,23 +1,15 @@
-import re, requests, html as H
+import re, requests
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36", "Accept-Language": "ko-KR,ko;q=0.9"}
-def get(url):
-    r = requests.get(url, headers=UA, timeout=30); enc = r.apparent_encoding if r.encoding in (None,'ISO-8859-1') else r.encoding
-    return r.status_code, r.content.decode(enc or 'utf-8', errors='replace')
-tests = {
- "naver_m": "https://m.search.naver.com/search.naver?where=m_news&query=%ED%8E%A9%ED%8A%B8%EB%A1%A0&sort=1",
- "naver_pc": "https://search.naver.com/search.naver?where=news&query=%ED%8E%A9%ED%8A%B8%EB%A1%A0&sort=1",
- "daum": "https://search.daum.net/search?w=news&q=%ED%8E%A9%ED%8A%B8%EB%A1%A0&sort=recency",
- "bing_rss": "https://www.bing.com/news/search?q=%ED%8E%A9%ED%8A%B8%EB%A1%A0&format=rss&setlang=ko&cc=KR",
- "thebell_list1": "https://www.thebell.co.kr/free/content/ArticleList.asp?svccode=05",
- "thebell_list2": "https://www.thebell.co.kr/free/content/Article.asp?svccode=05",
- "thebell_rss": "https://www.thebell.co.kr/rss/rss.asp",
-}
-for name, url in tests.items():
-    try:
-        st, t = get(url)
-        titles = [H.unescape(re.sub(r"<[^>]+>","",x)).strip() for x in re.findall(r"<title>(.*?)</title>", t, re.S)]
-        print(f"\n##### {name} -> {st} {len(t):,} | 펩트론 count={t.count('펩트론')} | thebell={t.count('thebell')} | '빅파마 3개월'={('빅파마 3개월' in t)}")
-        print("  titles:", [x[:60] for x in titles[:6]])
-        for m in re.finditer(r"(https?://www\.thebell\.co\.kr/[^\"'\s<]+)", t): print("  thebell link:", m.group(1)[:120]); break
-    except Exception as e:
-        print(f"\n##### {name} ERR {e}")
+r = requests.get("https://www.thebell.co.kr/", headers=UA, timeout=30); t = r.content.decode('utf-8', errors='replace')
+print("home", r.status_code, len(t))
+hrefs = sorted(set(re.findall(r"href=\"([^\"]*\.asp[^\"]*)\"", t)))
+pats = sorted(set(re.sub(r"=[^&]*", "=X", h) for h in hrefs))
+print("\n".join(pats[:60]))
+forms = re.findall(r"<form[^>]*>", t, re.I); print("forms:", forms[:5])
+inputs = re.findall(r"<input[^>]*search[^>]*>", t, re.I); print("search inputs:", inputs[:5])
+# 기사 페이지의 관련기사 블록 구조
+r2 = requests.get("https://www.thebell.co.kr/front/newsview.asp?code=00&key=202612101431036800106760", headers=UA, timeout=30); t2 = r2.content.decode('utf-8', errors='replace')
+i = t2.find("202612031507071880107473"); print("\n관련기사 문맥:", re.sub(r"\s+"," ",t2[max(0,i-1500):i+200])[:1700])
+m = re.search(r"<meta name=\"keywords\" content=\"([^\"]*)\"", t2); print("keywords:", m.group(1) if m else None)
+for pat in [r"tag[^\"']*\.asp[^\"']*", r"keyword=[^\"'&]*", r"company[^\"']*\.asp[^\"']*"]:
+    print(pat, sorted(set(re.findall(pat, t2)))[:5])
