@@ -334,6 +334,9 @@ def main() -> int:
     now = datetime.now(KST)
     mode = args.mode or ("us" if now.hour < 12 else "kr")
     today = date.fromisoformat(args.date) if args.date else now.date()
+    # 한국장 요약은 장 마감(15:30) 이후에만 — 지연된 예약 실행이 장중에 돌면 다음 정상 실행으로 미룬다
+    if mode == "kr" and not args.force and not args.dry_run and (now.hour, now.minute) < (15, 40):
+        print(f"skip: kr 모드는 15:40 KST 이후에만 생성 (지금 {now:%H:%M})"); return 0
     pack, last = (us_pack if mode == "us" else kr_pack)(today)
     if args.dry_run:
         print(pack); return 0

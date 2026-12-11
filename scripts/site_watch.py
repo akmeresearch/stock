@@ -52,15 +52,18 @@ def posts(site: dict, html: str) -> list[dict]:
     for m in re.finditer(r"<a[^>]+href=['\"]([^'\"]*" + site["link_re"] + r"[^'\"]*)['\"][^>]*>(.*?)</a>", html, re.S | re.I):
         href, inner = m.group(1), m.group(2 + site.get("groups", 1))
         pid = m.group(2)
-        title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", inner)).strip()
+        title = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", inner)).strip().replace("&#39;", "'").replace("&quot;", '"').replace("&amp;", "&")
         if not title or pid in seen:
+            continue
+        if site.get("title_re") and not re.search(site["title_re"], title, re.I):
             continue
         seen.add(pid)
         link = href if href.startswith("http") else (site["url"] + href if href.startswith("?") else site.get("base", "") + href)
         # 같은 행의 날짜
         row = html[m.end(): m.end() + 1500]
         dm = re.search(r"(20\d\d[-./]\d\d[-./]\d\d)", row)
-        out.append({"id": pid, "title": title, "link": link.replace("&amp;", "&"), "date": dm.group(1) if dm else ""})
+        km = re.match(r"(20\d\d)(\d\d)(\d\d)\d{4}", pid)
+        out.append({"id": pid, "title": title, "link": link.replace("&amp;", "&"), "date": dm.group(1) if dm else (f"{km.group(1)}-{km.group(2)}-{km.group(3)}" if km else "")})
     return out
 
 

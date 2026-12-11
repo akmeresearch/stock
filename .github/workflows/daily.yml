@@ -44,6 +44,11 @@ jobs:
         run: |
           MODE="${{ github.event.inputs.mode }}"
           FORCE="${{ github.event.inputs.force }}"
+          # 예약 실행은 cron 문자열로 모드 결정 (GitHub 지연으로 시각이 밀려도 미장/국장이 바뀌지 않게)
+          case "${{ github.event.schedule }}" in
+            "0 22 * * 1-5") MODE=us ;;
+            "0 11 * * 1-5") MODE=kr ;;
+          esac
           python scripts/daily_brief.py ${MODE:+--mode $MODE} ${FORCE:+--force}
       - name: Telegram
         continue-on-error: true

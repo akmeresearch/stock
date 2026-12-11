@@ -36,3 +36,4 @@ jobs:
         run: |
           echo "${{ secrets.TELEGRAM_BOT_TOKEN }}" | wrangler secret put TELEGRAM_BOT_TOKEN
           echo "${{ secrets.TELEGRAM_BOT_TOKEN }}" | tail -c 12 | wrangler secret put RUN_KEY
+          if [ -n "${{ secrets.GH_DISPATCH_TOKEN }}" ]; then echo "${{ secrets.GH_DISPATCH_TOKEN }}" | wrangler secret put GH_DISPATCH_TOKEN; else echo "GH_DISPATCH_TOKEN 없음 — 정시 깨우기 비활성"; fi

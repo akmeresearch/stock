@@ -14,6 +14,14 @@
       "mode": "irup_faq",
       "url": "https://peptron.irupsite.co.kr/Default2.aspx",
       "anchor": "#section007"
+    },
+    {
+      "id": "thebell_peptron",
+      "name": "더벨 펩트론 기사",
+      "url": "https://www.thebell.co.kr/search/search.asp?keyword=%ED%8E%A9%ED%8A%B8%EB%A1%A0",
+      "base": "https://www.thebell.co.kr",
+      "link_re": "newsview\\.asp\\?code=\\w+&(?:amp;)?key=(\\d+)",
+      "title_re": "펩트론"
     }
   ]
 }

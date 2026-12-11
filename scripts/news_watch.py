@@ -77,10 +77,16 @@ def main() -> int:
     args = ap.parse_args()
     conf = load_json(CONF, {"watch": []})
     state = load_json(STATE, {})
-    since = (datetime.now(timezone.utc) - timedelta(hours=args.hours)).isoformat()
     keep = (datetime.now(timezone.utc) - timedelta(days=30)).isoformat()
     for w in conf["watch"]:
         st = state.setdefault(w["id"], {"seen": {}, "init": False})
+        # 창: 기본 N시간, 단 마지막 실행이 더 오래됐으면 그때까지(최대 48시간) — GitHub 예약 지연으로 빈 구간이 생기지 않게
+        hours = args.hours
+        if st.get("lastRun"):
+            gap = (datetime.now(timezone.utc) - datetime.fromisoformat(st["lastRun"].replace("Z", "+00:00"))).total_seconds() / 3600
+            hours = min(48, max(hours, gap + 1))
+        since = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat()
+        st["lastRun"] = now_iso()
         st["seen"] = {k: v for k, v in st["seen"].items() if v >= keep}
         heads = []
         for q in w.get("queries_ko", []):

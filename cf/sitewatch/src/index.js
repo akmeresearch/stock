@@ -31,14 +31,17 @@ async function sha1(s) {
 function linkPosts(site, html) {
   const re = new RegExp(`<a[^>]+href=['"]([^'"]*${site.link_re}[^'"]*)['"][^>]*>([\\s\\S]*?)<\\/a>`, 'gi');
   const out = [], seen = new Set(); let m;
+  const titleRe = site.title_re ? new RegExp(site.title_re, 'i') : null;
   while ((m = re.exec(html))) {
-    const href = m[1], pid = m[2], title = ws(m[3].replace(/<[^>]+>/g, ' '));
+    const href = m[1], pid = m[2], title = ws(m[3].replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&'));
     if (!title || seen.has(pid)) continue;
+    if (titleRe && !titleRe.test(title)) continue;
     seen.add(pid);
     const link = href.startsWith('http') ? href : href.startsWith('?') ? site.url + href : (site.base || '') + href;
     const row = html.slice(m.index + m[0].length, m.index + m[0].length + 1500);
     const dm = /(20\d\d[-./]\d\d[-./]\d\d)/.exec(row);
-    out.push({ id: pid, title, link: link.replace(/&amp;/g, '&'), date: dm ? dm[1] : '' });
+    const km = /^(20\d\d)(\d\d)(\d\d)\d{4}/.exec(pid);   // 더벨처럼 key 에 날짜가 들어간 경우
+    out.push({ id: pid, title, link: link.replace(/&amp;/g, '&'), date: dm ? dm[1] : km ? `${km[1]}-${km[2]}-${km[3]}` : '' });
   }
   return out;
 }
@@ -123,19 +126,43 @@ async function check(env) {
   return log;
 }
 
+/* GitHub 예약 실행이 몇 시간씩 밀리는 문제 보정: 워커가 정시에 workflow_dispatch 로 깨운다 (UTC 기준) */
+const DISPATCH = [
+  { wf: 'deals.yml',  when: (h, m) => m === 5 },                                   // 매시 05분: 딜·뉴스 감시
+  { wf: 'daily.yml',  when: (h, m) => h === 22 && m === 1, inputs: { mode: 'us' }, weekdays: [1, 2, 3, 4, 5] },   // 07:01 KST 화~토
+  { wf: 'daily.yml',  when: (h, m) => h === 11 && m === 1, inputs: { mode: 'kr' }, weekdays: [1, 2, 3, 4, 5] },   // 20:01 KST 월~금
+  { wf: 'collect.yml', when: (h, m) => (m === 2 || m === 32) && ((h >= 23) || (h <= 7)), weekdays: [0, 1, 2, 3, 4, 5] }, // 08:02~16:32 KST 30분 간격
+  { wf: 'market-quick.yml', when: (h, m) => m % 10 === 1 && h >= 0 && h <= 6, weekdays: [1, 2, 3, 4, 5] },        // 장중 10분 간격
+];
+async function dispatch(env) {
+  if (!env.GH_DISPATCH_TOKEN) return [];
+  const now = new Date(), h = now.getUTCHours(), m = now.getUTCMinutes(), wd = now.getUTCDay();
+  const log = [];
+  for (const d of DISPATCH) {
+    if (!d.when(h, m) || (d.weekdays && !d.weekdays.includes(wd))) continue;
+    const r = await fetch(`https://api.github.com/repos/akmeresearch/stock/actions/workflows/${d.wf}/dispatches`, {
+      method: 'POST', headers: { Authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`, Accept: 'application/vnd.github+json', 'User-Agent': 'akme-sitewatch', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: 'main', inputs: d.inputs || {} }) });
+    log.push(`dispatch ${d.wf} ${JSON.stringify(d.inputs || {})} -> ${r.status}`);
+  }
+  if (log.length) await env.STATE.put('lastDispatch', JSON.stringify({ at: kst(), log }));
+  return log;
+}
+
 async function safeCheck(env) {
   try { return await check(env); }
   catch (e) { await env.STATE.put('lastRun', JSON.stringify({ at: kst(), error: String(e && e.stack || e) })); return [String(e)]; }
 }
 
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(safeCheck(env)); },
+  async scheduled(event, env, ctx) { ctx.waitUntil(Promise.all([safeCheck(env), dispatch(env).catch(e => env.STATE.put('lastDispatch', JSON.stringify({ at: kst(), error: String(e) })))])); },
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === '/run' && url.searchParams.get('key') === (env.RUN_KEY || '')) return Response.json({ log: await safeCheck(env) });
     const last = await env.STATE.get('lastRun', 'json');
     const sites = [];
     for (const k of (await env.STATE.list({ prefix: 'site:' })).keys) { const s = await env.STATE.get(k.name, 'json'); sites.push({ id: k.name.slice(5), init: s?.init, initAt: s?.initAt, checkedAt: s?.checkedAt, count: s?.count, seen: s?.seen?.length, alerts: s?.alerts?.slice(-5) }); }
-    return Response.json({ worker: 'akme-sitewatch', lastRun: last, sites }, { headers: { 'cache-control': 'no-store' } });
+    const lastDispatch = await env.STATE.get('lastDispatch', 'json');
+    return Response.json({ worker: 'akme-sitewatch', lastRun: last, lastDispatch: lastDispatch || (env.GH_DISPATCH_TOKEN ? null : 'GH_DISPATCH_TOKEN 미설정'), sites }, { headers: { 'cache-control': 'no-store' } });
   },
 };
