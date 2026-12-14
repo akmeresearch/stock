@@ -241,10 +241,11 @@ def main() -> int:
     sent = 0
     for c in conf["companies"]:
         heads = []
+        recent = f" when:{args.days}d"   # 관련도순 100건 한계 → 최근 기사만
         for q in c.get("queries_en", []):
-            heads += google_news(q, "en")
+            heads += google_news(q + recent, "en")
         for q in c.get("queries_ko", []):
-            heads += google_news(q, "ko")
+            heads += google_news(q + recent, "ko")
         if c.get("ticker"):
             heads += yahoo_news(c["ticker"])
         if c.get("cik"):

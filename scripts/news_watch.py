@@ -88,11 +88,13 @@ def main() -> int:
         since = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat()
         st["lastRun"] = now_iso()
         st["seen"] = {k: v for k, v in st["seen"].items() if v >= keep}
+        # 구글뉴스 RSS 는 '관련도순' 100건이라 when:2d 를 붙여야 최신 기사가 들어온다
+        recent = f" when:{max(1, int(hours / 24) + 1)}d"
         heads = []
         for q in w.get("queries_ko", []):
-            heads += google_news(q, "ko")
+            heads += google_news(q + recent, "ko")
         for q in w.get("queries_en", []):
-            heads += google_news(q, "en")
+            heads += google_news(q + recent, "en")
         excl = [re.compile(x, re.I) for x in w.get("exclude", [])]
         must = re.compile(w["must"], re.I) if w.get("must") else None
         fresh, keys = [], set()
