@@ -1,5 +1,16 @@
 [
   {
+    "file": "MU_2026Q4.md",
+    "ticker": "MU",
+    "name": "Micron",
+    "period": "2026Q4",
+    "published": "2026-12-17",
+    "source_type": "auto",
+    "kind": "earnings",
+    "title": "Micron 2026Q4 실적 리뷰: Q1 FY2027 (2026-12-03 종료)",
+    "summary": "컨센서스는 미제공이다. 회사는 매출·EPS 모두 가이던스 상단을 넘었다고 밝혔다. 핵심은 QoQ 매출 증가율이 30.8%에서 17.3%로 낮아졌고, FQ2 가이던스 중간값은 +6.9%(계산)라는 점이다. 영업이익률 82.9%는 유지되므로 쟁점은 성장 둔화 속도다."
+  },
+  {
     "file": "NVDA_2026Q4.md",
     "ticker": "NVDA",
     "name": "NVIDIA",
