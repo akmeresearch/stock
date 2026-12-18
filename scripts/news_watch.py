@@ -124,7 +124,9 @@ def main() -> int:
             lead = g[0]
             t = datetime.fromisoformat(lead["ts"]).astimezone(KST).strftime("%H:%M")
             more = f" <i>외 {len(g) - 1}개 매체</i>" if len(g) > 1 else ""
-            lines.append(f"\n• <a href=\"{esc(resolve(lead['link']))}\">{esc(lead['title'][:120])}</a>\n  {esc(lead['source'])} {t}{more}")
+            url = resolve(lead["link"]) or lead["link"] or next((x["link"] for x in g if x.get("link")), "")
+            head = f"<a href=\"{esc(url)}\">{esc(lead['title'][:120])}</a>" if url else esc(lead["title"][:120])
+            lines.append(f"\n• {head}\n  {esc(lead['source'])} {t}{more}" + ("" if url else "  (링크 없음)"))
         ok = tg("\n".join(lines))
         print(f"  sent {len(groups)} groups ok={ok}")
         for h in fresh:

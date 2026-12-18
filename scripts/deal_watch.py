@@ -153,20 +153,59 @@ JSON 만: {{"new": true|false, "note": "한국어 한 줄 — 예: '2021년 협�
         return len(recent) >= 2, ""          # 판단 실패 시: 최근 보도가 2건 이상이면 신규로 본다
 
 
+_RESOLVE_CACHE: dict = {}
+
+
+def _decode_gnews(link: str) -> str | None:
+    """구글뉴스 /rss/articles/<id> 링크를 실제 기사 URL 로 복호화 (batchexecute 방식)."""
+    m = re.search(r"/articles/([^/?#]+)", link)
+    if not m:
+        return None
+    art = m.group(1)
+    r = requests.get(f"https://news.google.com/rss/articles/{art}", headers=UA, timeout=15)
+    sg = re.search(r'data-n-a-sg="([^"]+)"', r.text); ts = re.search(r'data-n-a-ts="([^"]+)"', r.text)
+    if not (sg and ts):
+        return None
+    payload = json.dumps([[["Fbv4je", json.dumps(["garturlreq", [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1, None, None, None, None, None, 0, 1], "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0], art, ts.group(1), sg.group(1)]), None, "generic"]]])
+    r2 = requests.post("https://news.google.com/_/DotsSplashUi/data/batchexecute", headers={**UA, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+                       data={"f.req": payload}, timeout=15)
+    for line in r2.text.splitlines():
+        if '"Fbv4je"' in line:
+            try:
+                inner = json.loads(json.loads(line)[0][2])
+                url = inner[1]
+                if isinstance(url, str) and url.startswith("http"):
+                    return url
+            except Exception:
+                pass
+    return None
+
+
 def resolve(link: str) -> str:
-    """구글뉴스 리다이렉트 링크 → 실제 기사 URL (실패하면 원래 링크)."""
+    """구글뉴스 리다이렉트 링크 → 실제 기사 URL. 실패하면 원래 링크(그래도 클릭은 된다). 빈 값은 절대 돌려주지 않는다."""
+    if not link:
+        return ""
     if "news.google.com" not in link:
         return link
+    if link in _RESOLVE_CACHE:
+        return _RESOLVE_CACHE[link]
+    out = link
     try:
-        r = requests.get(link, headers=UA, timeout=12, allow_redirects=True)
-        if "news.google.com" not in r.url:
-            return r.url
-        m = re.search(r'data-n-au="([^"]+)"|<a[^>]+href="(https?://(?!news\.google)[^"]+)"', r.text)
-        if m:
-            return m.group(1) or m.group(2)
-    except Exception:
-        pass
-    return link
+        real = _decode_gnews(link)
+        if real:
+            out = real
+        else:
+            r = requests.get(link, headers=UA, timeout=12, allow_redirects=True)
+            if r.url and "google." not in r.url and r.url.startswith("http"):
+                out = r.url
+            else:
+                m = re.search(r'data-n-au="(https?://[^"]+)"', r.text)
+                if m and "google." not in m.group(1):
+                    out = m.group(1)
+    except Exception as e:
+        print(f"  resolve: {e}", file=sys.stderr)
+    _RESOLVE_CACHE[link] = out or link
+    return out or link
 
 
 def norm_key(title: str) -> str:
