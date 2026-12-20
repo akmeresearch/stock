@@ -101,7 +101,17 @@
     "acc": null,
     "prev_year_q": null
    }
+  },
+  "2026Q4": {
+   "fs_div": "CFS",
+   "unit": "USD",
+   "period_end": "2026-11-30",
+   "매출액": {
+    "q": 63613000000.0,
+    "acc": null,
+    "prev_year_q": null
+   }
   }
  },
- "updatedAt": "2026-12-19T00:14:59Z"
+ "updatedAt": "2026-12-20T00:04:07Z"
 }
