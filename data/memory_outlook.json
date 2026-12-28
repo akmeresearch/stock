@@ -1,25 +1,25 @@
 {
- "asOf": "2026-12-06",
+ "asOf": "2026-12-28",
  "forecasts": [
   {
    "market": "DRAM",
    "segment": "DRAM 전체",
    "period": "4Q26",
    "metric": "범용 DRAM 계약가 QoQ",
-   "text": "+10–15%",
+   "text": "+10~15%",
    "low": 10,
    "high": 15,
    "source": "TrendForce",
    "date": "2026-12-01",
    "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html",
-   "prev": "+10–15% (2026-09-30, 변동 없음)"
+   "prev": null
   },
   {
    "market": "DRAM",
    "segment": "DRAM 전체",
    "period": "4Q26",
-   "metric": "HBM 포함 DRAM 계약가 QoQ",
-   "text": "+15–20%",
+   "metric": "계약가 QoQ (HBM 포함)",
+   "text": "+15~20%",
    "low": 15,
    "high": 20,
    "source": "TrendForce",
@@ -32,7 +32,7 @@
    "segment": "PC DRAM",
    "period": "4Q26",
    "metric": "계약가 QoQ",
-   "text": "+13–18% (직전 분기 대비 상승폭 둔화)",
+   "text": "+13~18% (직전 분기보다 상승 폭 둔화)",
    "low": 13,
    "high": 18,
    "source": "TrendForce",
@@ -42,62 +42,36 @@
   },
   {
    "market": "DRAM",
-   "segment": "서버 DRAM",
-   "period": "4Q26",
-   "metric": "계약가·수급",
-   "text": "공급 부족 지속. 일부 공급사는 LTA 가격 메커니즘 때문에 인상률이 시장 평균을 밑돌 전망",
-   "low": null,
-   "high": null,
-   "source": "TrendForce",
-   "date": "2026-09-30",
-   "url": "https://www.trendforce.com/presscenter/news/20260930-13258.html",
-   "prev": null
-  },
-  {
-   "market": "DRAM",
    "segment": "모바일 DRAM",
-   "period": "4Q26",
-   "metric": "계약가",
-   "text": "상승 기조 유지, 앞선 분기에 큰 폭 반영돼 상승폭은 둔화",
+   "period": "1Q27",
+   "metric": "계약가 QoQ",
+   "text": "가격 상승 모멘텀 확대 전망 (수치 없음)",
    "low": null,
    "high": null,
    "source": "TrendForce",
-   "date": "2026-09-30",
-   "url": "https://www.trendforce.com/presscenter/news/20260930-13258.html",
-   "prev": null
-  },
-  {
-   "market": "DRAM",
-   "segment": "그래픽 DRAM",
-   "period": "4Q26",
-   "metric": "계약가",
-   "text": "GDDR6 생산 축소·GDDR7 물량 제한으로 상승 기조 유지",
-   "low": null,
-   "high": null,
-   "source": "TrendForce",
-   "date": "2026-09-30",
-   "url": "https://www.trendforce.com/presscenter/news/20260930-13258.html",
-   "prev": null
-  },
-  {
-   "market": "DRAM",
-   "segment": "소비자용 DRAM",
-   "period": "4Q26",
-   "metric": "계약가",
-   "text": "상승 지속, 속도는 둔화 (대형 공급사 감산 지속, 대만 업체 의존)",
-   "low": null,
-   "high": null,
-   "source": "TrendForce",
-   "date": "2026-09-30",
-   "url": "https://www.trendforce.com/presscenter/news/20260930-13258.html",
+   "date": "2026-11-06",
+   "url": "https://www.trendforce.com/presscenter/news/20261106-13297.html",
    "prev": null
   },
   {
    "market": "DRAM",
    "segment": "DRAM 전체",
    "period": "2027년",
-   "metric": "범용 DRAM 계약가 추세 (기본 시나리오)",
-   "text": "분기별 상승폭이 점진적으로 축소, 2H27 보합 가능",
+   "metric": "범용 DRAM 계약가 분기 상승 폭",
+   "text": "공급 부족은 연중 지속, 분기별 상승 폭은 점차 축소, 하반기 보합 가능",
+   "low": null,
+   "high": null,
+   "source": "TrendForce",
+   "date": "2026-11-25",
+   "url": "https://www.trendforce.com/presscenter/news/20261125-13321.html",
+   "prev": null
+  },
+  {
+   "market": "DRAM",
+   "segment": "DRAM 전체",
+   "period": "2H27",
+   "metric": "범용 DRAM 계약가 (base case)",
+   "text": "상승 폭 축소 후 보합 가능",
    "low": null,
    "high": null,
    "source": "TrendForce",
@@ -109,8 +83,8 @@
    "market": "DRAM",
    "segment": "DRAM 전체",
    "period": "1Q28",
-   "metric": "범용 DRAM 계약가 (기본 시나리오)",
-   "text": "전 제품군 계약가 하락 시작",
+   "metric": "범용 DRAM 계약가 (base case)",
+   "text": "서버 출하 증가 둔화 시 전 제품군 계약가 하락 시작",
    "low": null,
    "high": null,
    "source": "TrendForce",
@@ -122,8 +96,8 @@
    "market": "DRAM",
    "segment": "DRAM 전체",
    "period": "4Q27",
-   "metric": "범용 DRAM 계약가 (약세 시나리오)",
-   "text": "하락 전환, 2028년 하락폭 확대",
+   "metric": "범용 DRAM 계약가 (bear case)",
+   "text": "하락 전환, 2028년 하락 폭 확대",
    "low": null,
    "high": null,
    "source": "TrendForce",
@@ -136,22 +110,9 @@
    "segment": "DRAM 전체",
    "period": "2027년",
    "metric": "매출 YoY",
-   "text": "+69% (약 $1.15 trillion)",
+   "text": "+69% (약 1.15조 달러, 하향 조정)",
    "low": 69,
    "high": 69,
-   "source": "TrendForce",
-   "date": "2026-11-25",
-   "url": "https://www.trendforce.com/presscenter/news/20261125-13321.html",
-   "prev": "하향 조정 (이전 수치 기사에 없음)"
-  },
-  {
-   "market": "DRAM",
-   "segment": "DRAM 전체",
-   "period": "2027년",
-   "metric": "비트 공급 증가율",
-   "text": "2026~2028년 강한 증가 지속 (수치 미제시), 공급은 2027년 내내 타이트",
-   "low": null,
-   "high": null,
    "source": "TrendForce",
    "date": "2026-11-25",
    "url": "https://www.trendforce.com/presscenter/news/20261125-13321.html",
@@ -161,8 +122,8 @@
    "market": "DRAM",
    "segment": "모바일 DRAM",
    "period": "2027년",
-   "metric": "스마트폰 리볼 메모리 침투율",
-   "text": "7–9% (2026년 3–4%)",
+   "metric": "스마트폰 리볼(reballed) 메모리 침투율",
+   "text": "7~9% (2026년 3~4%)",
    "low": 7,
    "high": 9,
    "source": "TrendForce",
@@ -175,20 +136,20 @@
    "segment": "NAND 전체",
    "period": "4Q26",
    "metric": "계약가 QoQ",
-   "text": "+8–13%",
+   "text": "+8~13% (상승 폭 하향 조정)",
    "low": 8,
    "high": 13,
    "source": "TrendForce",
    "date": "2026-11-19",
    "url": "https://www.trendforce.com/presscenter/news/20261119-13314.html",
-   "prev": "+15–20% (2026-09-30)"
+   "prev": null
   },
   {
    "market": "NAND",
    "segment": "NAND 전체",
    "period": "1Q27",
    "metric": "계약가 QoQ",
-   "text": "–5~0% (하락)",
+   "text": "-5~0% (하락 전환)",
    "low": -5,
    "high": 0,
    "source": "TrendForce",
@@ -200,8 +161,8 @@
    "market": "NAND",
    "segment": "NAND 전체",
    "period": "2Q27",
-   "metric": "계약가",
-   "text": "전 제품군 하락 사이클 진입, 이후 분기 하락폭 확대 가능",
+   "metric": "계약가 QoQ",
+   "text": "전 제품군 하락 사이클 진입, 연중 분기 하락 폭 확대 가능",
    "low": null,
    "high": null,
    "source": "TrendForce",
@@ -213,8 +174,8 @@
    "market": "NAND",
    "segment": "NAND 전체",
    "period": "2027년",
-   "metric": "비트 공급 증가율",
-   "text": "+25–30% YoY",
+   "metric": "비트 공급 증가율 YoY",
+   "text": "+25~30%",
    "low": 25,
    "high": 30,
    "source": "TrendForce",
@@ -227,7 +188,7 @@
    "segment": "NAND 전체",
    "period": "2027년",
    "metric": "CAPEX YoY",
-   "text": "+26.7% (US$29.9 billion)",
+   "text": "+26.7% (299억 달러)",
    "low": 26.7,
    "high": 26.7,
    "source": "TrendForce",
@@ -240,20 +201,20 @@
    "segment": "NAND 전체",
    "period": "2027년",
    "metric": "매출 YoY",
-   "text": "+29% (약 US$419.3 billion)",
+   "text": "+29% (약 4,193억 달러, 하향 조정)",
    "low": 29,
    "high": 29,
    "source": "TrendForce",
    "date": "2026-11-25",
    "url": "https://www.trendforce.com/presscenter/news/20261125-13321.html",
-   "prev": "하향 조정 (이전 수치 기사에 없음)"
+   "prev": null
   },
   {
-   "market": "SSD",
+   "market": "NAND",
    "segment": "클라이언트 SSD",
    "period": "4Q26",
    "metric": "계약가 QoQ",
-   "text": "5% 미만 상승 (직전 분기 대비 둔화)",
+   "text": "5% 미만 상승 (직전 분기보다 크게 둔화)",
    "low": null,
    "high": 5,
    "source": "TrendForce",
@@ -262,55 +223,55 @@
    "prev": null
   },
   {
-   "market": "SSD",
-   "segment": "기업용 SSD",
+   "market": "NAND",
+   "segment": "eSSD",
    "period": "4Q26",
-   "metric": "계약가",
-   "text": "NAND 중 유일하게 상승 가속 예상 (CSP 수요)",
+   "metric": "계약가·출하 추세",
+   "text": "AI 에이전트 수요는 지속되나 중국 수요 급감으로 가격·출하 상승세 제약 (3Q26 계약가는 약 20% QoQ 상승)",
    "low": null,
    "high": null,
    "source": "TrendForce",
-   "date": "2026-09-30",
-   "url": "https://www.trendforce.com/presscenter/news/20260930-13258.html",
-   "prev": null
-  },
-  {
-   "market": "SSD",
-   "segment": "기업용 SSD",
-   "period": "2026년",
-   "metric": "비트 수요 YoY",
-   "text": "+80% 이상",
-   "low": 80,
-   "high": 80,
-   "source": "TrendForce",
-   "date": "2026-09-30",
-   "url": "https://www.trendforce.com/presscenter/news/20260930-13258.html",
+   "date": "2026-12-07",
+   "url": "https://www.trendforce.com/presscenter/news/20261207-13341.html",
    "prev": null
   },
   {
    "market": "HBM",
    "segment": "HBM 전체",
    "period": "2027년",
-   "metric": "블렌디드 ASP YoY",
-   "text": "+121%",
-   "low": 121,
-   "high": 121,
+   "metric": "매출 점유율 (삼성전자)",
+   "text": "34%(2026) → 40%(2027), 매출 1위 탈환 전망",
+   "low": 40,
+   "high": 40,
    "source": "TrendForce",
-   "date": "2026-09-29",
-   "url": "https://www.trendforce.com/presscenter/news/20260929-13255.html",
-   "prev": "상향 조정 (이전 수치 기사에 없음)"
+   "date": "2026-12-24",
+   "url": "https://www.trendforce.com/presscenter/news/20261224-13372.html",
+   "prev": null
   },
   {
    "market": "HBM",
    "segment": "HBM 전체",
    "period": "2027년",
-   "metric": "8-Hi의 12-Hi 대비 Gb당 가격 프리미엄",
-   "text": "약 10–20%",
-   "low": 10,
-   "high": 20,
+   "metric": "매출 점유율 (SK하이닉스)",
+   "text": "45%(2026) → 32%(2027)",
+   "low": 32,
+   "high": 32,
    "source": "TrendForce",
-   "date": "2026-09-29",
-   "url": "https://www.trendforce.com/presscenter/news/20260929-13255.html",
+   "date": "2026-12-24",
+   "url": "https://www.trendforce.com/presscenter/news/20261224-13372.html",
+   "prev": null
+  },
+  {
+   "market": "HBM",
+   "segment": "HBM 전체",
+   "period": "2027년",
+   "metric": "매출 점유율 (마이크론)",
+   "text": "21%(2026) → 23%(2027)",
+   "low": 23,
+   "high": 23,
+   "source": "TrendForce",
+   "date": "2026-12-24",
+   "url": "https://www.trendforce.com/presscenter/news/20261224-13372.html",
    "prev": null
   },
   {
@@ -318,33 +279,33 @@
    "segment": "AI 서버",
    "period": "2027년",
    "metric": "출하 YoY",
-   "text": "약 30%",
-   "low": 30,
-   "high": 30,
+   "text": "+28~29% (하향 조정)",
+   "low": 28,
+   "high": 29,
    "source": "TrendForce",
-   "date": "2026-12-04",
-   "url": "https://www.trendforce.com/presscenter/news/20261204-13338.html",
-   "prev": "약 36% (2026-10-14)"
+   "date": "2026-12-23",
+   "url": "https://www.trendforce.com/presscenter/news/20261223-13370.html",
+   "prev": "약 30% (2026-12-04), 그 이전 36%"
   },
   {
    "market": "기타",
    "segment": "AI 서버",
    "period": "2028년",
    "metric": "출하 YoY",
-   "text": "약 10%",
-   "low": 10,
-   "high": 10,
+   "text": "약 +8%",
+   "low": 8,
+   "high": 8,
    "source": "TrendForce",
-   "date": "2026-12-04",
-   "url": "https://www.trendforce.com/presscenter/news/20261204-13338.html",
-   "prev": null
+   "date": "2026-12-23",
+   "url": "https://www.trendforce.com/presscenter/news/20261223-13370.html",
+   "prev": "약 10% (2026-12-04)"
   },
   {
    "market": "기타",
-   "segment": "GPU 가속기",
+   "segment": "AI GPU 가속기",
    "period": "2027년",
    "metric": "출하 YoY",
-   "text": "약 30%",
+   "text": "약 +30%",
    "low": 30,
    "high": 30,
    "source": "TrendForce",
@@ -356,283 +317,308 @@
    "market": "기타",
    "segment": "상위 9개 CSP",
    "period": "2027년",
-   "metric": "CAPEX 합계 YoY",
-   "text": "약 55%",
+   "metric": "CAPEX YoY",
+   "text": "약 +55%로 둔화",
    "low": 55,
    "high": 55,
    "source": "TrendForce",
    "date": "2026-12-04",
    "url": "https://www.trendforce.com/presscenter/news/20261204-13338.html",
-   "prev": "+60% (2026-10-14)"
-  },
-  {
-   "market": "기타",
-   "segment": "서버 CPU",
-   "period": "2027년",
-   "metric": "출하 YoY",
-   "text": "+40% 초과",
-   "low": 40,
-   "high": 40,
-   "source": "TrendForce",
-   "date": "2026-10-22",
-   "url": "https://www.trendforce.com/presscenter/news/20261022-13279.html",
-   "prev": null
-  },
-  {
-   "market": "기타",
-   "segment": "노트북",
-   "period": "2027년",
-   "metric": "출하 YoY",
-   "text": "기본 전망은 한 자릿수 초반 감소, DRAM·CPU 가격이 높게 유지돼 원가가 소비자가에 전가되면 한 자릿수 후반 감소 가능",
-   "low": null,
-   "high": null,
-   "source": "TrendForce",
-   "date": "2026-10-08",
-   "url": "https://www.trendforce.com/presscenter/news/20261008-13264.html",
    "prev": null
   }
  ],
  "spot_view": [
   {
    "item": "DDR4 8Gb (1Gx8) 3200",
-   "text": "현물 41.107 USD(전 세션 대비 –0.22%). 반월 계약가 27.5 USD(+5.77%) 대비 현물이 약 49% 높음(산출)",
-   "source": "TrendForce",
-   "date": "2026-12-06",
+   "text": "현물 38.1달러(-0.52%)로 반월 계약가 27.5달러(직전 대비 +5.77%)보다 약 39% 높음",
+   "source": "TrendForce 가격 페이지",
+   "date": "2026-12-28",
    "url": null
   },
   {
    "item": "DDR4 16Gb (2Gx8) 3200",
-   "text": "현물 73.5 USD(–0.51%). 반월 계약가 54.0 USD(+3.85%) 대비 약 36% 높음(산출)",
-   "source": "TrendForce",
-   "date": "2026-12-06",
+   "text": "현물 64.875달러(-0.95%)로 반월 계약가 54.0달러(+3.85%)보다 약 20% 높음",
+   "source": "TrendForce 가격 페이지",
+   "date": "2026-12-28",
    "url": null
   },
   {
    "item": "DDR5 16Gb (2Gx8) 4800/5600",
-   "text": "현물 57.833 USD(–0.8%). eTT 등급은 30.85 USD(0.0%)",
-   "source": "TrendForce",
-   "date": "2026-12-06",
+   "text": "현물 49.167달러(-0.67%), eTT는 29.75달러(-0.5%)로 동반 약세",
+   "source": "TrendForce 가격 페이지",
+   "date": "2026-12-28",
    "url": null
   },
   {
-   "item": "DDR4 eTT",
-   "text": "16Gb 11.725 USD(–0.64%), 8Gb 5.08 USD(–0.98%)",
-   "source": "TrendForce",
-   "date": "2026-12-06",
+   "item": "DDR5 RDIMM 32GB 현물",
+   "text": "1,320달러로 -3.3% 하락, UDIMM 16GB는 243.6달러(-0.03%)로 보합권",
+   "source": "TrendForce 가격 페이지",
+   "date": "2026-12-28",
    "url": null
   },
   {
-   "item": "DDR5 RDIMM 32GB 모듈 현물",
-   "text": "1,645.0 USD, 전 세션 대비 –11.8% 급락. 같은 날 DDR5 UDIMM 16GB는 244.333 USD(0.0%)",
-   "source": "TrendForce",
-   "date": "2026-12-06",
-   "url": null
-  },
-  {
-   "item": "SO-DIMM 반월 계약가",
-   "text": "DDR5 8GB 165.0 USD(+24.06%), DDR4 16GB 310.0 USD(+12.73%), DDR4 8GB 170.0 USD(+14.87%)",
-   "source": "TrendForce",
-   "date": "2026-12-06",
-   "url": null
-  },
-  {
-   "item": "GDDR 현물",
-   "text": "GDDR6 8Gb 12.562 USD(+0.19%), GDDR5 8Gb 12.336 USD(0.0%)",
-   "source": "TrendForce",
-   "date": "2026-12-06",
+   "item": "DRAM 모듈 계약 (반월)",
+   "text": "DDR5 8GB SO-DIMM 165달러(+24.06%), DDR4 16GB SO-DIMM 310달러(+12.73%), DDR4 8GB SO-DIMM 170달러(+14.87%)로 직전 대비 큰 폭 상승",
+   "source": "TrendForce 가격 페이지",
+   "date": "2026-12-28",
    "url": null
   },
   {
    "item": "NAND 웨이퍼 현물 TLC",
-   "text": "512Gb 13.786 USD(–3.18%), 256Gb 18.142 USD(0.0%), 128Gb 9.967 USD(0.0%). 11-19 기사는 최근 현물이 20% 넘게 조정됐다고 언급",
-   "source": "TrendForce",
-   "date": "2026-12-06",
+   "text": "512Gb 9.375달러(-6.89%), 256Gb 11.571달러(-8.86%), 128Gb 9.967달러(0.0%). 11월 보도자료의 현물 20% 이상 조정과 같은 방향",
+   "source": "TrendForce 가격 페이지",
+   "date": "2026-12-28",
    "url": null
   },
   {
-   "item": "NAND MLC 반월 계약가",
-   "text": "128Gb 30.608 USD, 64Gb 23.528 USD, 32Gb 18.208 USD 모두 변동 없음(0.0%)",
-   "source": "TrendForce",
-   "date": "2026-12-06",
+   "item": "NAND MLC 계약 (반월)",
+   "text": "128Gb 30.608달러, 64Gb 23.528달러, 32Gb 18.208달러 모두 변동 0.0%",
+   "source": "TrendForce 가격 페이지",
+   "date": "2026-12-28",
    "url": null
   },
   {
-   "item": "PC OEM SSD 계약 (TLC PCIe Value Grade)",
-   "text": "1TB 321.0 USD, 512GB 201.13 USD, 256GB 128.38 USD (변동률 미표기)",
-   "source": "TrendForce",
-   "date": "2026-12-06",
+   "item": "PC OEM SSD 계약 (TLC PCIe Value)",
+   "text": "1TB 335.13달러, 512GB 206.88달러, 256GB 156.5달러 (변동률 데이터 없음)",
+   "source": "TrendForce 가격 페이지",
+   "date": "2026-12-28",
+   "url": null
+  },
+  {
+   "item": "GDDR 현물",
+   "text": "GDDR6 8Gb 12.683달러(+0.78%), GDDR5 8Gb 12.382달러(+0.37%)로 소폭 상승",
+   "source": "TrendForce 가격 페이지",
+   "date": "2026-12-28",
    "url": null
   }
  ],
  "hbm": [
   {
-   "text": "2027년 HBM 블렌디드 ASP 전망 +121% YoY로 상향. 공급 제약 지속, 고가 HBM4 비중 확대, 2H27 HBM4e 점진 램프가 근거",
+   "text": "삼성전자는 출하량과 판매가 동반 상승에 힘입어 2027년 HBM 매출 1위(점유율 34%→40%)를 되찾을 전망. SK하이닉스는 45%→32%, 마이크론은 21%→23%. 세 회사 합계가 2027년 95%로 원문 수치가 100%와 맞지 않음",
    "source": "TrendForce",
-   "date": "2026-09-29",
-   "url": "https://www.trendforce.com/presscenter/news/20260929-13255.html"
+   "date": "2026-12-24",
+   "url": "https://www.trendforce.com/presscenter/news/20261224-13372.html"
   },
   {
-   "text": "HBM 공급 제약은 2027년까지 이어지고, 고가 HBM4 비중 확대와 2H27 HBM4e 점진 램프가 겹쳐 가격 인상 기조가 유지된다는 TrendForce 전망(2026-09-29)",
+   "text": "삼성 HBM4는 성능이 안정적이고, 2027년 NVIDIA Rubin Ultra·AMD MI500 램프업과 Google ASIC 수요(HBM3e)가 물량을 받쳐줌. 2027년 HBM 공급은 상대적으로 타이트",
    "source": "TrendForce",
-   "date": "2026-09-29",
-   "url": "https://www.trendforce.com/presscenter/news/20260929-13255.html"
+   "date": "2026-12-24",
+   "url": "https://www.trendforce.com/presscenter/news/20261224-13372.html"
   },
   {
-   "text": "GPU·ASIC 업체들이 HBM 공급 부족과 시스템 원가 상승 때문에 12-Hi 대신 8-Hi를 2027년 우선 검토. 베이스 다이 비용 때문에 8-Hi는 12-Hi보다 Gb당 약 10–20% 비쌈",
+   "text": "SK하이닉스는 NVIDIA와의 장기 공급 관계 때문에 HBM4 가격이 타사보다 약간 낮고 NVIDIA 비중이 커서 혼합 계약가 상승이 제한됨. 삼성·마이크론은 시장 가격 범위 상단",
    "source": "TrendForce",
-   "date": "2026-09-29",
-   "url": "https://www.trendforce.com/presscenter/news/20260929-13255.html"
+   "date": "2026-12-24",
+   "url": "https://www.trendforce.com/presscenter/news/20261224-13372.html"
   },
   {
-   "text": "삼성전자는 HBM4 출하 확대에 따른 ASP 상승으로 3Q26 DRAM 매출이 +19.4% QoQ, $72.8 billion을 기록. 점유율은 37.8%로 소폭 하락",
+   "text": "3Q26 삼성 DRAM 매출 728억 달러(+19.4% QoQ)는 HBM4 출하 증가에 따른 ASP 상승이 견인. 삼성 파운드리의 HBM4 4nm 베이스 다이도 매출에 기여(34.3억 달러, +5.2% QoQ)",
    "source": "TrendForce",
-   "date": "2026-12-01",
-   "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html"
+   "date": "2026-12-10",
+   "url": "https://www.trendforce.com/presscenter/news/20261210-13349.html"
   },
   {
-   "text": "4Q26 HBM 포함 전체 DRAM 계약가는 +15–20% QoQ 전망으로 범용 DRAM(+10–15%)보다 높음",
+   "text": "HBM·CPU·IC 기판·고급 MLCC 등 서버 핵심 부품 부족이 지속되어 차세대 랙 시스템 출하 지연 가능성",
    "source": "TrendForce",
-   "date": "2026-12-01",
-   "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html"
-  },
-  {
-   "text": "Trainium3는 칩당 HBM 144GB로 GB300의 절반이고, 대역폭은 4.9 TB/s 대 8.0 TB/s. 업계 전반에서 4-Hi가 매력적인 옵션이며 차세대 가속기는 주로 8-Hi를 채택",
-   "source": "SemiAnalysis",
-   "date": "2026-11-27",
-   "url": "https://newsletter.semianalysis.com/p/trainium3-inferencex"
-  },
-  {
-   "text": "Trn3SR은 N5 공정에 CoWoS·HBM 없이 SRAM을 쓰지만 시스템 단에서는 범용 DDR5 서버 DRAM이 병목. 슬레드당 DDR5 용량은 2–4TB 추정",
-   "source": "SemiAnalysis",
-   "date": "2026-12-04",
-   "url": "https://newsletter.semianalysis.com/p/the-everything-store-now-sells-annapurna"
+   "date": "2026-12-23",
+   "url": "https://www.trendforce.com/presscenter/news/20261223-13370.html"
   }
  ],
  "drivers": [
   {
-   "text": "중국 CSP가 2027년 서버 DRAM 비트 수요(LTA 외 물량)를 4Q26 초부터 축소했으나 북미 CSP가 이를 빠르게 흡수해 전체 수요는 강세 유지",
+   "text": "북미 CSP가 다년 LTA 협상 후 RDIMM 추가 주문을 넣어 3Q26 DRAM 매출이 1,926억 달러(+24.5% QoQ)로 증가",
+   "direction": "up",
+   "source": "TrendForce",
+   "date": "2026-12-01",
+   "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html"
+  },
+  {
+   "text": "DRAM 조달 물량의 거의 절반에 LTA 가격 상한이 있고 PC·스마트폰 업체는 비용 흡수 한계에 근접해 상승 폭 제약",
    "direction": "mixed",
+   "source": "TrendForce",
+   "date": "2026-12-01",
+   "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html"
+  },
+  {
+   "text": "중국 CSP가 2027년 서버 DRAM(LTA 외)과 eSSD 발주를 줄였고, NAND는 북미 증가분을 넘어서는 감소로 가격 하락 전환 요인. DRAM은 북미 CSP가 물량을 흡수",
+   "direction": "down",
    "source": "TrendForce",
    "date": "2026-11-25",
    "url": "https://www.trendforce.com/presscenter/news/20261125-13321.html"
   },
   {
-   "text": "DRAM 조달 물량의 거의 절반이 LTA 가격 상한 적용을 받고, PC·스마트폰 업체는 원가 흡수 한계에 근접",
-   "direction": "down",
-   "source": "TrendForce",
-   "date": "2026-12-01",
-   "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html"
-  },
-  {
-   "text": "NAND 공급사 대부분이 2027년 생산능력의 절반을 LTA(SCA·NBM 포함)로 이미 배정",
-   "direction": "mixed",
+   "text": "NAND 업체 대부분이 2027년 생산능력의 절반을 LTA로 이미 배정했고, 공급사들이 DRAM·HBM으로 생산능력을 이동 중",
+   "direction": "up",
    "source": "TrendForce",
    "date": "2026-12-02",
    "url": "https://www.trendforce.com/presscenter/news/20261202-13336.html"
   },
   {
-   "text": "노트북 출하가 3Q26 –15.8% QoQ, 4Q26에도 한 자릿수 감소 가능. OEM 완제품 재고가 쌓이면서 DRAM 재고 주수가 3Q26부터 증가, 일부는 2027년 메모리 믹스 재협상",
+   "text": "NAND 2027년 비트 공급 +25~30%, CAPEX +26.7%, QLC 비중 확대와 고단 NAND 전환으로 수급 역전",
    "direction": "down",
+   "source": "TrendForce",
+   "date": "2026-11-19",
+   "url": "https://www.trendforce.com/presscenter/news/20261119-13314.html"
+  },
+  {
+   "text": "노트북 출하 3Q26 -15.8% QoQ, OEM 완제품 재고 증가로 일부 업체가 4Q26~1Q27 메모리 조달 계획 조정. 2027년 PC DRAM 공급은 감축 계획",
+   "direction": "mixed",
    "source": "TrendForce",
    "date": "2026-11-11",
    "url": "https://www.trendforce.com/presscenter/news/20261111-13303.html"
   },
   {
-   "text": "MSRP US$900 노트북에서 CPU·DRAM·SSD가 3Q26 BOM의 약 68%를 차지. 브랜드는 스펙 하향이나 가격 전가를 강요받음",
+   "text": "3Q26 스마트폰 생산 2.63억 대(-19.9% YoY). 저가 메모리 재고 소진, 2027년 상반기 DRAM 상승 지속 시 폰 가격 상승 압력과 수요 위축",
    "direction": "down",
    "source": "TrendForce",
-   "date": "2026-10-08",
-   "url": "https://www.trendforce.com/presscenter/news/20261008-13264.html"
+   "date": "2026-12-17",
+   "url": "https://www.trendforce.com/presscenter/news/20261217-13359.html"
   },
   {
-   "text": "중국 CSP의 기업용 SSD 2027년 발주 삭감 폭이 북미 CSP 추가 수요를 웃돌고, 소비자용은 저가 재고 소진 후 용량 스펙 하향으로 수요 감소",
+   "text": "미국 수출통제(원격 접속 규제 포함)와 중간선거 이후 데이터센터 정책 불확실성으로 2027년 AI 서버 출하 전망 하향. 2H27 인프라 프로젝트 지연 가능",
    "direction": "down",
    "source": "TrendForce",
-   "date": "2026-11-19",
-   "url": "https://www.trendforce.com/presscenter/news/20261119-13314.html"
+   "date": "2026-12-23",
+   "url": "https://www.trendforce.com/presscenter/news/20261223-13370.html"
   },
   {
-   "text": "NAND 2027년 비트 공급 +25–30% YoY, CAPEX +26.7%($29.9 billion). QLC 비중 확대와 고단 적층 전환으로 비트 출하 증가",
+   "text": "서버 DRAM 비트 공급은 2026~2028년 증설과 미세공정 전환으로 강한 성장 지속, 2028년 서버 수요 둔화 시 공급 부족 완화",
    "direction": "down",
    "source": "TrendForce",
-   "date": "2026-11-19",
-   "url": "https://www.trendforce.com/presscenter/news/20261119-13314.html"
+   "date": "2026-11-27",
+   "url": "https://www.trendforce.com/presscenter/news/20261127-13327.html"
   },
   {
-   "text": "AI 추론·에이전트로 KV 캐시와 검색 DB용 고속 TLC·대용량 QLC 기업용 SSD 수요가 급증해 3Q26 NAND 상위 5사 합산 매출이 +25.2% QoQ, US$86.25 billion",
+   "text": "AI 에이전트·KV 캐시 수요로 eSSD 호조. 3Q26 상위 5개사 eSSD 매출 556.9억 달러(+48.2% QoQ), 계약가 약 20% QoQ 상승",
    "direction": "up",
    "source": "TrendForce",
-   "date": "2026-12-02",
-   "url": "https://www.trendforce.com/presscenter/news/20261202-13336.html"
+   "date": "2026-12-07",
+   "url": "https://www.trendforce.com/presscenter/news/20261207-13341.html"
   },
   {
-   "text": "메모리 공급사가 생산능력을 DRAM·HBM 쪽으로 전환 중이고, DRAM 비트 공급은 2026~2028년 선단 공정 전환과 증설로 강한 성장 지속",
+   "text": "NAND 업체의 AI 서버 우선 배정으로 소매 SSD 공급이 줄어 2025년 소매 SSD 출하 -19% YoY, 2026년도 감소 전망",
    "direction": "mixed",
    "source": "TrendForce",
-   "date": "2026-12-02",
-   "url": "https://www.trendforce.com/presscenter/news/20261202-13336.html"
+   "date": "2026-12-09",
+   "url": "https://www.trendforce.com/presscenter/news/20261209-13347.html"
   },
   {
-   "text": "미국 BIS의 신규 수출통제로 2027년 AI 서버 출하 성장률 전망이 36%에서 약 30%로 하향. 2H27부터 데이터센터 건설 지연 위험, 2028년은 약 10% 성장으로 둔화",
-   "direction": "down",
-   "source": "TrendForce",
-   "date": "2026-12-04",
-   "url": "https://www.trendforce.com/presscenter/news/20261204-13338.html"
-  },
-  {
-   "text": "상위 9개 CSP의 2027년 CAPEX 성장률이 약 55%로 둔화(기존 +60%). 북미 상위 5개 CSP는 부품·랙 가격 상승으로 투자비 부담 지속",
-   "direction": "mixed",
-   "source": "TrendForce",
-   "date": "2026-12-04",
-   "url": "https://www.trendforce.com/presscenter/news/20261204-13338.html"
-  },
-  {
-   "text": "SK하이닉스 우시 팹은 DRAM 웨이퍼의 거의 30%를 차지하나 EUV 반입이 막혀 1b·1c 전환이 사실상 제한. VEU 지위는 2025-12-31부로 철회돼 연간 라이선스 갱신 필요",
+   "text": "SK하이닉스 우시 DRAM 팹은 DRAM 웨이퍼의 약 30%이나 EUV 반입이 불가해 1b·1c 이전이 어려워 사실상 증설 제한",
    "direction": "up",
    "source": "SemiAnalysis",
    "date": "2026-12-04",
    "url": "https://newsletter.semianalysis.com/p/no-red-flags-jensen-is-back-but-things"
   },
   {
-   "text": "중국 팹이 한국 업체 NAND 웨이퍼 캐파의 40–45%, 글로벌의 15–20%를 차지. YMTC Xtacking 라이선스는 중국 MOFCOM 차단 가능성이 있어 SK하이닉스 V10(1H27 양산 계획)의 불확실성 요인",
+   "text": "중국 팹이 한국 업체 NAND 웨이퍼 생산능력의 40~45%, 전 세계의 15~20%. 중국이 YMTC Xtacking 등 메모리 설계 IP를 수출 통제 대상에 올리는 방안을 추진 중(공고 48호)이어서 SK하이닉스 V10(2027년 상반기 양산 목표) 로드맵에 변수",
    "direction": "mixed",
    "source": "SemiAnalysis",
    "date": "2026-12-04",
    "url": "https://newsletter.semianalysis.com/p/no-red-flags-jensen-is-back-but-things"
   },
   {
-   "text": "서버 CPU 출하가 2027년 +40% 초과 성장하고 CPU 대 GPU/ASIC 비율이 1:8에서 1:2 또는 1:1로 이동. CPU마다 DDR5가 필요해 범용 서버 DRAM 수요 지지",
+   "text": "AWS Trn3SR 랙은 슬레드당 약 2~4TB의 CXL DDR5 풀을 쓰며, 시스템 수준에서 범용 DDR5 서버 DRAM이 병목이라는 분석. 추론 구조가 DRAM 수요를 늘림",
    "direction": "up",
-   "source": "TrendForce",
-   "date": "2026-10-22",
-   "url": "https://www.trendforce.com/presscenter/news/20261022-13279.html"
+   "source": "SemiAnalysis",
+   "date": "2026-12-04",
+   "url": "https://newsletter.semianalysis.com/p/the-everything-store-now-sells-annapurna"
   },
   {
-   "text": "고용량 MLCC 부족이 1H27까지 지속되고 GPU·CPU·기판 부족에 따른 키팅 이슈로 AI 서버 출하 지연 위험",
-   "direction": "mixed",
-   "source": "TrendForce",
-   "date": "2026-11-30",
-   "url": "https://www.trendforce.com/presscenter/news/20261130-13330.html"
-  },
-  {
-   "text": "저가 스마트폰의 리볼 메모리 침투율이 2026년 3–4%에서 2027년 7–9%로 상승 전망. 다만 LPDRAM 비트 비중이 작아 계약가 상승 추세를 꺾을 정도는 아님",
+   "text": "스마트폰 리볼 메모리 확산(2027년 7~9%)은 DRAM 계약가 상승 추세를 크게 훼손하지 않을 것으로 평가",
    "direction": "mixed",
    "source": "TrendForce",
    "date": "2026-11-06",
    "url": "https://www.trendforce.com/presscenter/news/20261106-13297.html"
-  },
-  {
-   "text": "희소 어텐션은 KV 캐시 대역폭 요구는 줄이지만 전체 메모리 용량 사용량은 줄이지 못하며, 호스트 DRAM으로 오프로딩하는 구조가 확산돼 DRAM 수요 지지",
-   "direction": "up",
-   "source": "SemiAnalysis",
-   "date": "2026-09-28",
-   "url": "https://newsletter.semianalysis.com/p/sparse-savings-persistent-demand-inside-glm53"
   }
  ],
- "summary_md": "## 메모리 시장 요약\n\n**한 줄 결론**: DRAM은 2027년까지 공급 부족이 이어지지만 인상률이 둔화되는 국면이고, NAND는 4Q26이 인상폭의 정점으로 2027년 1Q부터 하락 전환이 예상된다. (TrendForce 2026-11-25, 2026-11-19)\n\n**DRAM** — 4Q26 범용 DRAM 계약가는 +10–15% QoQ, HBM 포함 전체는 +15–20%이고(TrendForce 2026-12-01), PC DRAM은 +13–18%로 상승폭이 둔화됐다(TrendForce 2026-11-11). 2027년에는 분기별 인상폭이 줄다가 2H27에 보합할 수 있다. 기본 시나리오는 1Q28 하락 시작이고, 약세 시나리오는 4Q27 하락 전환이다(TrendForce 2026-11-27). 현물은 DDR4 8Gb 41.107 USD로 계약가 27.5 USD보다 약 49% 높다. 반면 DDR5 RDIMM 32GB 모듈 현물은 전 세션 대비 –11.8%였다(TrendForce 2026-12-06). 3Q26 업계 매출은 +24.5% QoQ, US$192.6 billion이며 점유율은 삼성 37.8%, SK하이닉스 28.7%, 마이크론 20.6%다(TrendForce 2026-12-01).\n\n**NAND·SSD** — 4Q26 계약가 전망은 +15–20%에서 +8–13%로 낮아졌다. 1Q27은 –5–0%, 2Q27부터는 전 제품 하락 사이클이며, 2027년 비트 공급은 +25–30%다(TrendForce 2026-11-19). 현물은 이미 20% 넘게 조정됐고, 512Gb TLC 웨이퍼는 13.786 USD(–3.18%)다(TrendForce 2026-12-06). 클라이언트 SSD는 4Q26 +5% 미만으로 둔화된다(TrendForce 2026-11-11). 반면 기업용 SSD는 AI 추론 수요로 3Q26 상위 5사 매출이 +25.2% QoQ, US$86.25 billion을 기록했다(TrendForce 2026-12-02).\n\n**HBM** — 2027년 블렌디드 ASP는 +121% YoY로 상향됐다. 8-Hi는 12-Hi 대비 Gb당 약 10–20% 프리미엄이다(TrendForce 2026-09-29). 입력 자료 중 HBM 가격 기사는 9월 말이 최신이므로 이후 변화는 확인되지 않는다.\n\n**가격 요인** — 하방 요인은 BIS 수출통제에 따른 2027년 AI 서버 출하 성장률 하향(36%→약 30%), 중국 CSP 발주 삭감, PC·스마트폰 재고와 원가 흡수 한계다(TrendForce 2026-12-04). LTA 가격 상한이 적용되는 물량은 DRAM 조달의 거의 절반이다(TrendForce 2026-12-01). 상방 요인은 서버 CPU +40% 이상 성장과 DDR5 수요, 우시 팹의 EUV 제약이다(TrendForce 2026-10-22, SemiAnalysis 2026-12-04).\n\n**한국 투자자 관점** — 삼성전자·SK하이닉스는 DRAM 계약가 둔화 속도, HBM4·HBM4e 가격 협상, 기업용 SSD 믹스를 확인해야 한다. NAND는 2027년 1Q 하락 전환 시점과 중국 팹(한국 업체 NAND 캐파의 40–45%)에 대한 미국 라이선스·중국 IP 규제 리스크가 핵심이다(SemiAnalysis 2026-12-04). 마이크론과 소부장은 CAPEX 증가(NAND +26.7%)와 AI 서버 출하 하향이 장비 수요에 어떻게 반영되는지를 점검할 만하다.",
- "updatedAt": "2026-12-06T23:40:26Z",
+ "summary_md": "## 메모리 시장 요약\n\n**한 줄 결론** — 메모리 사이클은 DRAM은 \"공급 부족 속 상승 폭 둔화\", NAND는 \"1Q27 하락 전환 예고\" 국면입니다.** 4Q26 범용 DRAM 계약가는 +10–15% QoQ, HBM 포함 시 +15–20%로 전망됩니다(TrendForce 2026-12-01). 반면 NAND 계약가는 4Q26 +8–13%로 하향 조정됐고 1Q27에는 0–5% 하락이 전망됩니다(TrendForce 2026-11-19).\n\n### DRAM\n- 3Q26 DRAM 매출은 1,926억 달러로 +24.5% QoQ였고, 점유율은 삼성전자 37.8%, SK하이닉스 28.7%, 마이크론 20.6%입니다(TrendForce 2026-12-01).\n- PC DRAM은 4Q26 +13–18%로 상승 폭이 둔화됩니다. OEM 완제품 재고가 쌓이고 노트북 출하가 3Q26 -15.8% QoQ였기 때문입니다(TrendForce 2026-11-11).\n- 2027년은 공급 부족이 이어지지만 분기별 상승 폭은 줄고 2H27에 보합 가능성이 있습니다. 2027년 DRAM 매출은 +69%(약 1.15조 달러)로 하향됐습니다(TrendForce 2026-11-25).\n- 서버 증가율이 둔화되는 base case에서는 1Q28부터 계약가가 하락합니다. bear case에서는 4Q27부터 하락합니다(TrendForce 2026-11-27).\n- 현물이 계약가보다 높은 구간입니다. DDR4 8Gb 현물은 38.1달러로 반월 계약가 27.5달러보다 약 39%, DDR4 16Gb 현물은 64.875달러로 계약가 54.0달러보다 약 20% 높습니다. 다만 현물은 전일 대비 -0.5~-1% 약세입니다(TrendForce 가격 페이지 2026-12-28).\n\n### NAND·SSD\n- 2Q27부터 전 제품군이 하락 사이클에 들어갑니다. 2027년 비트 공급은 +25–30%, CAPEX는 +26.7%(299억 달러)입니다(TrendForce 2026-11-19).\n- 2027년 NAND 매출은 +29%(약 4,193억 달러)로 하향됐습니다(TrendForce 2026-11-25).\n- 웨이퍼 현물 TLC는 512Gb가 -6.89%, 256Gb가 -8.86%입니다(TrendForce 가격 페이지 2026-12-28).\n- 3Q26 eSSD 상위 5사 매출은 556.9억 달러(+48.2% QoQ)였지만, 4Q26에는 중국 수요 급감으로 상승세가 제약됩니다(TrendForce 2026-12-07).\n- 클라이언트 SSD 계약가는 4Q26 +5% 미만입니다(TrendForce 2026-11-11).\n\n### HBM\n- 2027년 매출 점유율은 삼성전자 34%→40%, SK하이닉스 45%→32%, 마이크론 21%→23%로 전망됩니다. 원문 수치의 2027년 합계는 95%입니다(TrendForce 2026-12-24).\n- SK하이닉스는 NVIDIA 비중이 커서 혼합 계약가 상승이 제한되고, 삼성전자와 마이크론은 시장 가격 범위 상단에서 견적을 냅니다(TrendForce 2026-12-24).\n\n### 가격을 움직이는 요인\n- 2027년 AI 서버 출하 증가율은 +28–29%로 낮아졌고(기존 약 30%, 그 이전 36%), 2028년은 약 +8%입니다(TrendForce 2026-12-23, 12-04).\n- 상위 9개 CSP의 2027년 CAPEX 증가율은 약 +55%로 둔화됩니다(TrendForce 2026-12-04).\n- 중국 CSP는 서버 DRAM과 eSSD 발주를 줄였습니다. DRAM은 북미 CSP가 흡수했지만 NAND는 흡수하지 못했습니다(TrendForce 2026-11-25).\n- DRAM 물량의 거의 절반에 LTA 가격 상한이 있습니다(TrendForce 2026-12-01).\n- 3Q26 스마트폰 생산은 -19.9% YoY로, 메모리 가격이 수요를 누르고 있습니다(TrendForce 2026-12-17).\n- SK하이닉스 우시 팹은 DRAM 웨이퍼의 약 30%를 차지하지만 EUV 반입이 불가해 확장이 제한됩니다. 중국 팹은 한국 업체 NAND 웨이퍼 생산능력의 40–45%입니다(SemiAnalysis 2026-12-04).\n\n### 한국 투자자 관점\n- 삼성전자와 SK하이닉스는 HBM4 가격과 고객 믹스(NVIDIA 비중 대 ASIC·AMD)에서 갈리는 구도입니다. 2027년 HBM 협상 결과와 점유율 변화를 확인할 필요가 있습니다.\n- NAND 비중이 큰 사업부와 Solidigm은 1Q27 계약가 0–5% 하락 전망이 맞는지, eSSD LTA 물량이 가격을 방어하는지를 봐야 합니다.\n- 소부장은 DRAM·NAND CAPEX 방향(NAND +26.7%)과 중국 팹 장비 라이선스, 중국의 메모리 IP 수출통제(공고 48호) 진행 상황이 확인 포인트입니다.\n- 공통으로는 2027년 AI 서버 전망의 추가 하향, 반월 계약가와 현물 괴리의 축소 속도, 2H27 상승 폭 보합 여부를 추적해야 합니다.",
+ "updatedAt": "2026-12-28T02:43:33Z",
  "model": "claude-sonnet-5-5",
  "sources": [
+  {
+   "source": "TrendForce",
+   "date": "2026-12-24",
+   "title": "Samsung Poised to Reclaim HBM Revenue Leadership in 2027 as Suppliers Expand Capacity and Accelerate Product Transitions, Says TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261224-13372.html"
+  },
+  {
+   "source": "TrendForce",
+   "date": "2026-12-23",
+   "title": "2027 AI Server Shipment Growth Forecast Cut to 28–29% Amid Tighter U.S. Export Controls and Component Supply Imbalances, Says TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261223-13370.html"
+  },
+  {
+   "source": "SemiAnalysis",
+   "date": "2026-12-23",
+   "title": "Congress Is Sleepwalking Into War With China",
+   "url": "https://newsletter.semianalysis.com/p/congress-is-sleepwalking-into-war"
+  },
+  {
+   "source": "TrendForce",
+   "date": "2026-12-22",
+   "title": "AI Network Upgrades Drive Adoption of Chiplet-Based Networking ASICs, Fueling Demand for High-Speed Interconnects and Advanced Packaging, Says TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261222-13368.html"
+  },
+  {
+   "source": "TrendForce",
+   "date": "2026-12-18",
+   "title": "Global Top Ten IC Design Houses Post 81% YoY Revenue Growth in 3Q26, with Custom Chip Business Driving Broadcom’s Industry-Leading Growth, Says TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261218-13365.html"
+  },
+  {
+   "source": "TrendForce",
+   "date": "2026-12-18",
+   "title": "Chinese AR Glasses Brands Set to Surpass One Million Units in Shipments in 2026 as LEDoS and OLEDoS Vie for Market Leadership, Says TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261218-13362.html"
+  },
+  {
+   "source": "TrendForce",
+   "date": "2026-12-17",
+   "title": "Global Smartphone Production Falls 19.9% YoY in 3Q26 Amid Soaring Memory Prices, Says TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261217-13359.html"
+  },
+  {
+   "source": "TrendForce",
+   "date": "2026-12-16",
+   "title": "EML and CW-DFB LD Chips Become Strategic Assets in the AI Era, with Demand Set to Reach 4.95 Billion Units by 2031, Says TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261216-13355.html"
+  },
+  {
+   "source": "TrendForce",
+   "date": "2026-12-11",
+   "title": "Accelerated U.S. Transition to Post-Quantum Cryptography to Drive Global Networking and Memory Upgrades, Says TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261211-13353.html"
+  },
+  {
+   "source": "TrendForce",
+   "date": "2026-12-10",
+   "title": "Global Top Ten Foundry Revenue Rises 13.9% QoQ in 3Q26 as Advanced-Node Shipments Ramp Up and Mature-Node Price Hikes Take Effect, Says TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261210-13349.html"
+  },
+  {
+   "source": "SemiAnalysis",
+   "date": "2026-12-10",
+   "title": "TSMC A16 vs. Intel 18A-P & Samsung SF2P, High-NA EUV Stitching, CFETs, 1000L NAND, 3D & Z-Angle DRAM, and More",
+   "url": "https://newsletter.semianalysis.com/p/vlsi2026"
+  },
+  {
+   "source": "TrendForce",
+   "date": "2026-12-09",
+   "title": "Global Retail SSD Shipments Decline 19% YoY in 2025 as Top Ten Module Makers Capture 95% of Market, Says TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261209-13347.html"
+  },
+  {
+   "source": "TrendForce",
+   "date": "2026-12-08",
+   "title": "AI Will Continue to Reshape the Global Tech Landscape in 2027, Says TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261208-13345.html"
+  },
+  {
+   "source": "TrendForce",
+   "date": "2026-12-07",
+   "title": "Bolstered by North American Orders, the Combined Revenue of the Global Top Five Enterprise SSD Brands Grew by 48.2% QoQ in 3Q26, Says TrendForce",
+   "url": "https://www.trendforce.com/presscenter/news/20261207-13341.html"
+  },
   {
    "source": "TrendForce",
    "date": "2026-12-04",
@@ -788,90 +774,6 @@
    "date": "2026-10-23",
    "title": "Amazon’s Trainium Takes a Strike at the Training King",
    "url": "https://newsletter.semianalysis.com/p/amazons-trainium-takes-a-strike-at"
-  },
-  {
-   "source": "TrendForce",
-   "date": "2026-10-22",
-   "title": "Server CPU Shipments Projected to Grow Over 40% YoY in 2027, with Arm-Based Products Continuing to Gain Market Share, Says TrendForce",
-   "url": "https://www.trendforce.com/presscenter/news/20261022-13279.html"
-  },
-  {
-   "source": "SemiAnalysis",
-   "date": "2026-10-21",
-   "title": "The Huawei-DeepSeek Symbiosis",
-   "url": "https://newsletter.semianalysis.com/p/huawei-deepseek"
-  },
-  {
-   "source": "TrendForce",
-   "date": "2026-10-19",
-   "title": "Optical Fiber Spot Prices Surge Severalfold in 2026, with Data Center-Driven Supply Shortages Expected to Persist Through 2028, Says TrendForce",
-   "url": "https://www.trendforce.com/presscenter/news/20261019-13275.html"
-  },
-  {
-   "source": "TrendForce",
-   "date": "2026-10-15",
-   "title": "Meta and Chinese Brands Drive Doubling of AR Glasses Shipments, 2026 Forecast Expected to Reach 1.31 Million Units, Says TrendForce",
-   "url": "https://www.trendforce.com/presscenter/news/20261015-13273.html"
-  },
-  {
-   "source": "TrendForce",
-   "date": "2026-10-14",
-   "title": "CSP CapEx Projected to Exceed US$1.5 Trillion in 2027, with AI Server Revenue Growing Over 90% YoY on Higher Shipments and Prices, Says TrendForce",
-   "url": "https://www.trendforce.com/presscenter/news/20261014-13269.html"
-  },
-  {
-   "source": "TrendForce",
-   "date": "2026-10-13",
-   "title": "Integrated Optical-Electrical Testing Platforms Become Key to CPO Mass Production, Reshaping the Test Equipment Supply Chain, Says TrendForce",
-   "url": "https://www.trendforce.com/presscenter/news/20261013-13267.html"
-  },
-  {
-   "source": "TrendForce",
-   "date": "2026-10-08",
-   "title": "Rising Costs Threaten Notebook Demand in 2027, Raising Risks of Shipment Declines and Price Increases, Says TrendForce",
-   "url": "https://www.trendforce.com/presscenter/news/20261008-13264.html"
-  },
-  {
-   "source": "TrendForce",
-   "date": "2026-10-08",
-   "title": "Six Leading Suppliers Bet on VCSEL NPO; VCSEL Demand Projected to Reach 650 Million Units by 2031, Says TrendForce",
-   "url": "https://www.trendforce.com/presscenter/news/20261008-13260.html"
-  },
-  {
-   "source": "TrendForce",
-   "date": "2026-09-30",
-   "title": "AI Server Demand Sustains Memory Contract Price Increases in 4Q26, While Consumer-Side Pressure Persists, Says TrendForce",
-   "url": "https://www.trendforce.com/presscenter/news/20260930-13258.html"
-  },
-  {
-   "source": "TrendForce",
-   "date": "2026-09-29",
-   "title": "HBM Supply Constraints Persist, 2027 Price Outlook Revised Upward with Blended ASP Forecast to Rise 121% YoY, Says TrendForce",
-   "url": "https://www.trendforce.com/presscenter/news/20260929-13255.html"
-  },
-  {
-   "source": "SemiAnalysis",
-   "date": "2026-09-28",
-   "title": "How GLM5.3 Sparse Attention Affects HBM Memory Usage",
-   "url": "https://newsletter.semianalysis.com/p/sparse-savings-persistent-demand-inside-glm53"
-  },
-  {
-   "source": "SemiAnalysis",
-   "date": "2026-09-26",
-   "title": "Intel Panther Lake Teardown",
-   "url": "https://newsletter.semianalysis.com/p/intel-panther-lake-teardown"
-  },
-  {
-   "source": "TrendForce",
-   "date": "2026-09-24",
-   "title": "Japanese and Korean MLCC Makers Cut Consumer Supply to Focus on AI, Chinese Suppliers Enter Global Brand Qualification, Says TrendForce",
-   "url": "https://www.trendforce.com/presscenter/news/20260924-13252.html"
-  },
-  {
-   "source": "SemiAnalysis",
-   "date": "2026-09-23",
-   "title": "ClusterMAX 3.0: The Industry Standard GPU Cloud Rating System Returns",
-   "url": "https://newsletter.semianalysis.com/p/clustermax-30-the-industry-standard"
   }
  ]
 }
